@@ -23,6 +23,14 @@ You can even join entities like in the "field" property of the condition class:
         }
     }
 ```
+If you want to use just the select property and do not filter by anything you can:
+```json
+    {
+        "select": [
+            "id", "name", "category.name"
+        ]
+    }
+```
 However, you cannot use these model in your default repository. You have to use regen's GenericProjectionRepository. The first step is autowiring it:
 ```java
     @Autowired
