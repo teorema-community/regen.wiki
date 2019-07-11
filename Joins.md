@@ -48,7 +48,7 @@ Or programmatically:
 Since the default value of "sourceField" is null and the default value of "type" is INNER you can omit both properties in the first fieldJoin object.
 
 Previous:
-https://github.com/samuk159/regen/wiki/Combining-conditions
+https://github.com/teorema-community/regen/wiki/Combining-conditions
 
 Next:
-https://github.com/samuk159/regen/wiki/Group-by
+https://github.com/teorema-community/regen/wiki/Group-by
