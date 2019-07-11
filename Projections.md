@@ -49,7 +49,7 @@ Example of a configuration class:
 ```
 After that simply call any of ConditionMediator's class selectAndWhere methods, like the findAllBySelectAndWhere for example:
 ```java
-    List<YourModel> yourList = ConditionMediator.findAllBySelectAndWhere(
+    List<YourModel> yourList = new ConditionMediator().findAllBySelectAndWhere(
         selectAndWhereInstance, genericProjectionRepository, YourModel.class
     );
 ```
