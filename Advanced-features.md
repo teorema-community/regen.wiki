@@ -15,7 +15,7 @@ Regen has a class called ReflectionUtils which has a bunch of useful methods tha
         yourMapWithTheNewFields, yourCurrentEntityLoadedFromDatabase, YourModel.class
     );
 ```
-OBS: It does NOT update the entity in the database, it only sets the new values and keeps the old ones. This method also works when updating relationships. If the relationship is a OneToMany or ManyToMany you have to specify the id of the related entities you want to update so that it can know to which of the related entities it should set which values. The map as JSON to update a sub category would look something like this:
+OBS: It does NOT update the entity in the database, it only sets the new values and keeps the old ones. You have to update the entity in the database using the return object of this method. This method also works when updating relationships. If the relationship is a OneToMany or ManyToMany you have to specify the id of the related entities you want to update so that it can know to which of the related entities it should set which values. The map as JSON to update a sub category would look something like this:
 ```json
     {
         "name": "newSubCategoryName",
