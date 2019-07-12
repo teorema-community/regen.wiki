@@ -24,11 +24,11 @@ OBS: It does NOT update the entity in the database, it only sets the new values 
         },
         "products": [
             {
-                "id": 1
+                "id": 1,
                 "name": "product1NewName"
             },
                         {
-                "id": 2
+                "id": 2,
                 "name": "product2NewName"
             }
         ]
