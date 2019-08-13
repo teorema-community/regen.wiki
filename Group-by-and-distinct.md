@@ -1,4 +1,5 @@
-# Group by
+# Group by and distinct
+## Group by
 If you are familiar with relational databases you probably know that when you join a one to many relationship (or many to many) you will get repeated values of the left side of the join for each register of the right side of the relationship. By default, this also happens with regen. Let's take our previous use case as example. Let's suppose you want to search for the categories by the product name. You could simply do it like this:
 ```json
     {
@@ -11,6 +12,17 @@ Let's suppose you have a category called "Food" and it has two products. If you 
         "field": "product.name",
         "groupBy": ["id"]
     }
+```
+## Distinct
+In some cases you may have problems with group by. For example when using spring's pagination and doing some kind of joins. In those cases you can also use distinct. Simply set your root condition's distinct property to true:
+```json
+    {
+        "distinct": "true"
+    }
+```
+Or programmatically:
+```java
+    condition.setDistinct(true);
 ```
 
 Previous:
