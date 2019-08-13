@@ -55,7 +55,7 @@ We decided to use an object in the OrderBy class instead of just a string as the
 ```
 
 Previous:
-https://github.com/teorema-community/regen/wiki/Group-by
+https://github.com/teorema-community/regen/wiki/Group-by-and-distinct
 
 Next:
 https://github.com/teorema-community/regen/wiki/Projections
