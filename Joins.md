@@ -118,4 +118,4 @@ Previous:
 https://github.com/teorema-community/regen/wiki/Combining-conditions
 
 Next:
-https://github.com/teorema-community/regen/wiki/Group-by
+https://github.com/teorema-community/regen/wiki/Group-by-and-distinct
