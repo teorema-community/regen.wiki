@@ -113,6 +113,7 @@ If you need to group some joins in the same instance and some not you can. Let's
         ]
     }
 ```
+OBS: Please note that those aliases are NOT transfered to the final SQL. They are used internally by regen to group the joins.
 
 Previous:
 https://github.com/teorema-community/regen/wiki/Combining-conditions
