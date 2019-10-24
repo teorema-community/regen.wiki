@@ -34,6 +34,14 @@ OBS: It does NOT update the entity in the database, it only sets the new values 
         ]
     }
 ```
+## Diff
+The ReflectionUtils class has two methods that can get the difference between two objects. 
+
+The first one (getObjectDiff) gets the difference between two objects that not necessarily are entities, but it can't identify differences in the properties of nested objects in a nested list. Also, if you use it in an object that has a child object that has property that references the parent object you will get into an infinite loop.
+
+The second one (getEntityDiff) gets the difference between to objects that MUST be entities, but it can be able to identify differences in the properties of nested objects in a nested list. However, in order to avoid getting into an infinite loop, it only accesses properties serialized by jackson. This means that if a property is annotated with JsonIgnore or JsonProperty(access = WRITE_ONLY), for example, it will be ignore by this method.
+
+These methods are usefull for example if you want to get the difference between a new entity and it current one before it gets updated.
 
 Previous:
 https://github.com/teorema-community/regen/wiki/Projections
