@@ -32,4 +32,4 @@ This would generate the following SQL:
     ... where p.name = 'Ice cream'
 ```
 Next:
-https://github.com/teorema-community/regen/wiki/Conditional-operators
+https://github.com/teorema-community/regen/wiki/Conditional-Operators
