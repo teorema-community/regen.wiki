@@ -65,8 +65,8 @@ The IS_NULL and IS_NOT_NULL operators with be used even if you don't specify a v
         "conditionalOperator": "IS_NULL"
     }
 ```
-### BETWEEN
-The BETWEEN operator needs to receive a list as value (Or an array if you're using JSON) with the first value being the start value and the second being the end value.
+### BETWEEN and IN
+The BETWEEN and IN operators need to receive a list (or an array if you're using JSON) or a string with the values separated by comma (",") as value. In case of the BETWEEN operator, the first value is the start value and the second is the end value.
 #### Example:
 ```java
     Date startDate = new Date();
@@ -86,12 +86,18 @@ Or as JSON:
         ]
     }
 ```
-### IN
-The IN operator receives a string with the values separated by comma.
+Or:
+```json
+    {
+        "field": "entryDate",
+        "conditionalOperator": "BETWEEN",
+        "value": "2012-04-23T18:25:43.511Z, 2012-04-23T19:25:43.511Z"
+    }
+```
 #### Example:
 ```java
     Condition condition = new Condition(
-        "name", ConditionalOperator.IN, "Ice cream, soda"
+        "name", ConditionalOperator.IN, "Ice cream", "soda"
     );
 ```
 Or as JSON:
@@ -99,7 +105,39 @@ Or as JSON:
     {
         "field": "name",
         "conditionalOperator": "IN",
+        "value": [
+            "Ice cream", 
+            "soda"
+        ]
+    }
+```
+Or:
+```json
+    {
+        "field": "name",
+        "conditionalOperator": "IN",
         "value": "Ice cream, soda"
+    }
+```
+### NOT
+The condition class has a "not" property that, if set to true, negates the condition. This is usefull when you need to negate an operator that does not have a corresponding opposite operator, like the IN operator for example.
+#### Example:
+```java
+    Condition condition = new Condition(
+        "name", ConditionalOperator.IN, "Ice cream", "soda"
+    );
+    condition.setNot(true);
+```
+Or as JSON:
+```json
+    {
+        "field": "name",
+        "conditionalOperator": "IN",
+        "value": [
+            "Ice cream", 
+            "soda"
+        ],
+        "not": true
     }
 ```
 Previous:
