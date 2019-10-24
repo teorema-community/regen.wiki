@@ -53,6 +53,8 @@ After that simply call any of ConditionMediator's class selectAndWhere methods, 
         selectAndWhereInstance, genericProjectionRepository, YourModel.class
     );
 ```
+**WARNING**
+Currently this feature does NOT work with OneToMany and ManyToMany relationships.
 
 Previous:
 https://github.com/teorema-community/regen/wiki/Order-by
