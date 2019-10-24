@@ -203,7 +203,7 @@ Or the short version:
 ```
 
 Previous:
-https://github.com/teorema-community/regen/wiki/How-to-use-the-Condition-class
+https://github.com/teorema-community/regen/wiki/Conditional-Operators
 
 Next:
 https://github.com/teorema-community/regen/wiki/Joins
