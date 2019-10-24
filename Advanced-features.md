@@ -41,7 +41,98 @@ The first one (getObjectDiff) gets the difference between two objects that not n
 
 The second one (getEntityDiff) gets the difference between to objects that MUST be entities, but it can be able to identify differences in the properties of nested objects in a nested list. However, in order to avoid getting into an infinite loop, it only accesses properties serialized by jackson. This means that if a property is annotated with JsonIgnore or JsonProperty(access = WRITE_ONLY), for example, it will be ignore by this method.
 
-These methods are usefull for example if you want to get the difference between a new entity and it current one before it gets updated.
+These methods are usefull for example if you want to get the difference between a new entity and it current one before it gets updated. For example let's suppose you want to update a sub category but want to check the differences between the current one and the new one:
+### Current one:
+```json
+{
+    "name": "Sub cateogry 1",
+    "description": "This is a sub category",
+    "category": {
+        "name": "Category 1",
+        "description": "This is a category"
+    },
+    "products": [
+        {
+            "id": 1,
+            "name": "Product 1",
+            "price": 10.0
+        },
+        {
+            "id": 2,
+            "name": "Product 2",
+            "price": 20.0
+        }
+    ]
+}
+```
+### New one:
+```json
+{
+    "name": "Sub cateogry 1",
+    "description": "This is the sub category 1",
+    "category": {
+        "name": "Category 1",
+        "description": "This is the category 1"
+    },
+    "products": [
+        {
+            "id": 1,
+            "name": "Product 1",
+            "price": 15.0
+        },
+        {
+            "id": 3,
+            "name": "Product 3",
+            "price": 30.0
+        }
+    ]
+}
+```
+If you pass these two objects to the getEntityDiff method like this:
+```java
+System.out.println(ReflectionUtils.getEntityDiff(currentEntity, newEntity);
+```
+It would return an object of class MapDiff that if converted to JSON would have the following properties:
+```json
+{
+    "oldMap": {
+        "description": "This is a sub category",
+        "category": {
+            "description": "This is a category"
+        },
+        "products": [
+            {
+                "id": 1,
+                "price": 10.0
+            },
+            {
+                "id": 2,
+                "name": "Product 2",
+                "price": 20.0
+            }
+        ]
+    },
+    "newMap": {
+        "description": "This is the sub category 1",
+        "category": {
+            "description": "This is the category 1"
+        },
+        "products": [
+            {
+                "id": 1,
+                "price": 15.0
+            },
+            {
+                "id": 3,
+                "name": "Product 3",
+                "price": 30.0
+            }
+        ]
+    },
+    "hasDiff": true
+}
+```
+Notice that it contains two properties, oldMap and newMap, that contain only the properties that are different and their values. If one of them contains an object in an array that the other one does not (like product 2 and product 3 above), the resulted json will contain the entire object. In case of OneToMany and ManyToMany relationships it always shows the primary key of the items in the array so that you can identify which entity each object refers to.
 
 Previous:
 https://github.com/teorema-community/regen/wiki/Projections
