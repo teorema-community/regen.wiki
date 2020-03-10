@@ -34,6 +34,7 @@ OBS: It does NOT update the entity in the database, it only sets the new values 
         ]
     }
 ```
+OBS: Currently this method does NOT add or remove items from OneToMany and ManyToMany relationships.
 ## Diff
 The ReflectionUtils class has two methods that can get the difference between two objects. 
 
