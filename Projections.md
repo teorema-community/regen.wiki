@@ -55,7 +55,7 @@ After that simply call any of ConditionMediator's class selectAndWhere methods, 
 ```
 **WARNING**
 1) Currently this feature does NOT work with OneToMany and ManyToMany relationships.  
-2) Also, spring's pageable's sort does not work with this feature. If you need to sort while using this feature please use the condition's orderBies property: https://github.com/teorema-community/regen/wiki/Order-by
+2) Spring's pageable's sort also does NOT work with this feature. If you need to sort while using this feature please use the condition's orderBies property: https://github.com/teorema-community/regen/wiki/Order-by
 
 Previous:
 https://github.com/teorema-community/regen/wiki/Order-by
