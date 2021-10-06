@@ -53,6 +53,27 @@ After that simply call any of ConditionMediator's class selectAndWhere methods, 
         selectAndWhereInstance, genericProjectionRepository, YourModel.class
     );
 ```
+# Projections
+When using projections you can also use functions:
+```json
+    {
+        "select": [
+            "count(id) as count"
+        ]
+    }
+```
+OBS: The alias is optional
+These are the currently available functions:
+abs, avg, count, count_disctint, diff, lower, max, min, mod, neg, prod, quot, sqrt, sum, substring, trim, upper
+You can even combine functions:
+```json
+    {
+        "select": [
+            "quot(sum(someField), sum(otherField))"
+        ]
+    }
+```
+
 **WARNING**
 1) Currently this feature does NOT work with OneToMany and ManyToMany relationships.  
 2) Spring's pageable's sort also does NOT work with this feature. If you need to sort while using this feature please use the condition's orderBies property: https://github.com/teorema-community/regen/wiki/Order-by
