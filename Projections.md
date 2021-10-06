@@ -53,7 +53,7 @@ After that simply call any of ConditionMediator's class selectAndWhere methods, 
         selectAndWhereInstance, genericProjectionRepository, YourModel.class
     );
 ```
-# Projections
+## Functions
 When using projections you can also use functions:
 ```json
     {
