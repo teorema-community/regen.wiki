@@ -62,9 +62,9 @@ When using projections you can also use functions:
         ]
     }
 ```
-OBS: The alias is optional
-These are the currently available functions:
-abs, avg, count, count_disctint, diff, lower, max, min, mod, neg, prod, quot, sqrt, sum, substring, trim, upper
+OBS: The alias is optional  
+These are the currently available functions:  
+abs, avg, count, count_disctint, diff, lower, max, min, mod, neg, prod, quot, sqrt, sum, substring, trim, upper  
 You can even combine functions:
 ```json
     {
