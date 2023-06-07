@@ -7,4 +7,5 @@ Welcome to the regen wiki!
 6. Order by: https://github.com/teorema-community/regen/wiki/Order-by
 7. Projections: https://github.com/teorema-community/regen/wiki/Projections
 8. Advanced features: https://github.com/teorema-community/regen/wiki/Advanced-features
+9. Functions and Having: https://github.com/teorema-community/regen/wiki/Functions-and-Having
 
