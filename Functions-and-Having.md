@@ -12,10 +12,10 @@ and also in the having property:
 ```json
     {
         "having": {
-            field: 'sum(entries)',
-            conditionalOperator: 'LESS_THAN_OR_EQUAL_TO',
-            expressionValue: 'sum(exits)',
-            joinType: 'LEFT'
+            "field": "sum(entries)",
+            "conditionalOperator": "LESS_THAN_OR_EQUAL_TO",
+            "expressionValue": "sum(exits)",
+            "joinType": "LEFT"
         }
     }
 ```
@@ -48,9 +48,9 @@ or
     {
         "having": {
             {
-                field: 'diff(sum(entries), sum(exits))',
-                conditionalOperator: 'IS_NULL',
-                joinType: 'LEFT'
+                "field": "diff(sum(entries), sum(exits))",
+                "conditionalOperator": "IS_NULL",
+                "joinType": "LEFT"
             }
         }
     }
