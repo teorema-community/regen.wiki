@@ -137,3 +137,6 @@ Notice that it contains two properties, oldMap and newMap, that contain only the
 
 Previous:
 https://github.com/teorema-community/regen/wiki/Projections
+
+Next:
+https://github.com/teorema-community/regen/wiki/Functions-and-Having
