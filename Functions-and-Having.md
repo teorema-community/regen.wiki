@@ -19,7 +19,7 @@ and also in the having property:
         }
     }
 ```
-OBS: The having property needs to be in the root condition
+OBS: The having property needs to be in the root condition  
 These are the currently available functions:  
 abs, avg, count, countDisctint, diff, lower, max, min, mod, neg, prod, quot, sqrt, sum, substring, trim, upper
 
